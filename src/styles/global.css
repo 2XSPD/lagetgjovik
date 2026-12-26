@@ -135,7 +135,7 @@
   --text-lead: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
   --text-lead--line-height: 1.55;
 
-  --radius-card: 1.5rem;
+  --radius-card: 1rem;
   --radius-panel: 1rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -225,7 +225,7 @@
     left: 0.75rem;
     z-index: 100;
     padding: 0.65rem 1rem;
-    border-radius: 999px;
+    border-radius: 0.5rem;
     background: var(--inverse);
     color: var(--on-inverse);
     font-weight: 600;

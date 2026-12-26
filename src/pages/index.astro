@@ -1,13 +1,14 @@
 ---
-import Hero from '@/components/home/Hero.astro';
-import Services from '@/components/home/Services.astro';
-import Testimonials from '@/components/home/Testimonials.astro';
+import { Image } from 'astro:assets';
+import Hero from '@/components/hjem/Hero.astro';
 import Icon from '@/components/ui/Icon.astro';
 import SectionHead from '@/components/ui/SectionHead.astro';
-import ProjectCard from '@/components/work/ProjectCard.astro';
-import { work } from '@/config/home';
+import { work } from '@/config/hjem';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ChurchMap from '@/components/hjem/ChurchMap.astro';
 import { getProjects } from '@/lib/work';
+import instaImage from '@/assets/images/lagetgjovik-insta.webp';
+import memberImage from '@/assets/images/gjovikkrstudentlag.webp';
 
 const projects = await getProjects();
 const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, work.limit);
@@ -16,156 +17,124 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
 <BaseLayout>
   <Hero />
 
-  <section id="work" class="shell" aria-labelledby="work-title">
-    <SectionHead id="work-title" eyebrow={work.eyebrow} title={work.title} text={work.text}>
-      {projects.length > selected.length && (
-        <a class="btn btn-ghost" href="/work/">
-          All work
-          <Icon name="arrow-right" class="icon-nudge size-4" />
-        </a>
-      )}
-    </SectionHead>
-    <div class="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">
-      {selected.map((project, index) => (
-        <ProjectCard project={project} eager={index < 2} />
-      ))}
+  <section class="shell" aria-labelledby="instagram-titel">
+    <div class="relative mt-20 sm:mt-24">
+      <div class="relative grid grid-cols-1 gap-y-6 rounded-[2rem] bg-accent px-6 pb-14 text-night-ink sm:pl-12 sm:pr-6 sm:pb-12 lg:h-96 lg:grid-cols-[1fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-x-8 lg:pl-20 lg:pr-10 lg:py-8">
+        <Image
+          src={instaImage}
+          alt="Instagram-innlegg fra Studentlaget Gjøvik"
+          class="-mt-12 mb-2 w-full max-w-[34rem] justify-self-end object-contain sm:-mt-16 sm:mb-4 lg:col-start-2 lg:row-start-1 lg:-mt-24 lg:mb-0 lg:w-full "
+        />
+        <div class="closing-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div class="relative lg:col-start-1 lg:row-start-1 lg:self-center">
+            <h2 id="insta-title" class="mt-4 text-section">
+              Følg oss
+            </h2>
+            <p class="mt-6 max-w-xl text-lead text-white">På instagram legger vi ut alt nytt som skjerm med laget vårt.</p>
+          <div class="mt-10 flex flex-wrap items-center gap-3">
+            <a class="btn btn-primary" href=https://www.instagram.com/studentlaget_gjovik/ target="_blank" rel="noopener noreferrer">
+              Instagram
+              <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <Services />
-  <Testimonials />
-
-
-<div class="shell mt-28 sm:mt-36 reveal flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-    <div id="map" class="p-4"></div>
-
-    <div class="sidebar">
-        <details id="church-0">
-            <summary>Gjøvik kirke</summary>
-            <p>Church information goes here.</p>
-        </details>
-
-        <details id="church-1">
-            <summary>Hunn kirke</summary>
-            <p>Church information goes here.</p>
-        </details>
-
-        <details id="church-2">
-            <summary>Vindingstad kirke</summary>
-            <p>Church information goes here.</p>
-        </details>
+  <section class="shell mt-24 sm:mt-32" aria-labelledby="arrangementer-title">
+  <div class="flex flex-col gap-16 lg:flex-row lg:items-end">
+      <div class="flex flex-col gap-6 lg:gap-8 lg:min-w-0 lg:flex-1">
+    <h2 id="arrangementer-title" class="mt-4 text-section">
+      Bli med på lagsmøte!
+    </h2>
+    <p class="mt-6 max-w-xl text-lead  text-body">{work.text}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={work.primary.href}>
+          {work.primary.label}
+          <Icon name="arrow-right" class="icon-nudge size-4" />
+        </a>
+        <a class="btn btn-ghost" href={work.secondary.href}>
+          {work.secondary.label}
+          <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+        </a>
+      </div>
     </div>
+
+    <div class="rise w-full lg:min-w-0 lg:flex-1" style="--rise-step: 3">
+      <iframe
+        src="https://calendar.google.com/calendar/embed?src=8ca329e8b390777dcfe78ea81abf354d0d529cf45d67f4c1b849257c8b19796d%40group.calendar.google.com&ctz=Europe%2FOslo&mode=AGENDA&showTitle=0&showNav=0&showDate=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0"
+        title="Upcoming Studentlaget Gjøvik events"
+        class="block h-[20rem] w-full border-0"
+        loading="lazy"
+      ></iframe>
+    </div>
+
+  </div>  
+</section>
+
+
+<!-- <section class="shell" aria-labelledby="member-titel">
+    <div class="mt-20 sm:mt-24">
+      <div class="grid grid-cols-1 gap-y-6 rounded-[2rem] bg-accent pl-6 pr-0 pb-14 text-night-ink sm:pl-12 sm:pr-6 sm:pb-12 lg:h-96 lg:grid-cols-[1fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-x-8 lg:pl-20 lg:pr-10 lg:py-8">
+        <div class="closing-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div class="lg:col-start-1 lg:row-start-1 lg:self-center">
+            <h2 id="member-titel" class="mt-4 text-section">
+              Bli medlem
+            </h2>
+            <p class="mt-6 max-w-xl text-lead text-white">Du kan bli medlem for 100 kr. i året som støtter både oss og hjelper oss med å kunne arrangere mer, i tillegg til at det støtter NKSS og de sitt arbeid med å gjøre jesus kjent på alle skoler og studiesteder.</p>
+            <p class="mt-6 max-w-xl text-lead text-white">Husk å velge Gjøvik Kr. Studentlag for at du skal bli medlem i vårt lag.</p>
+          <div class="mt-10 flex flex-wrap items-center gap-3">
+            <a class="btn btn-primary" href=https://laget.nkss.no/ target="_blank" rel="noopener noreferrer">
+              Instagram
+              <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+      <Image
+          src={memberImage}
+          alt="Instagram-innlegg fra Studentlaget Gjøvik"
+          class="-mt-12 mb-2 w-full max-w-[34rem]"
+        />
+    </div>
+  </section> -->
+
+  <section class="shell pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24" aria-labelledby="member-title">
+  <div class="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-8 lg:gap-x-10 rounded-[2rem] bg-white p-6 sm:p-12 lg:p-20">
+    
+  <div class="md:min-w-0 md:flex-1">
+    <h2 id="member-title" class="mt-4 text-section">
+      Bli medlem i laget
+    </h2>
+    <div class="">
+      <p class="mt-6 max-w-xl text-lead text-body">Du kan bli medlem for 100 kr. i året som støtter både oss og hjelper oss med å kunne arrangere mer, i tillegg til at det støtter NKSS og de sitt arbeid med å gjøre jesus kjent på alle skoler og studiesteder.</p>
+      <p class="mt-6 max-w-xl text-lead text-body"><em>Husk å velge «Gjøvik Kr. Studentlag» for at du skal bli medlem i vårt lag.</em></p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href=https://laget.nkss.no/ target="_blank" rel="noopener noreferrer">
+          Bli medlem på nkss.no
+          <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="flex w-full items-center justify-center self-center lg:min-w-0 lg:flex-1">
+      <Image
+      src={memberImage}
+      alt=""
+      layout="full-width"
+      loading="eager"
+      class="rounded-2xl object-cover object-contain max-h-[400px] min-w-[100%]"
+    />
+  </div>
+
 </div>
+</section>
 
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" is:inline>
-const churches = [
-{
-    name: "Gjøvik kirke",
-    lat: 60.7953,
-    lng: 10.6918,
-    description: "Main church in Gjøvik."
-},
-{
-    name: "Hunn kirke",
-    lat: 60.7763,
-    lng: 10.6417,
-    description: "Church in Hunn parish."
-},
-{
-    name: "Vindingstad kirke",
-    lat: 60.7735,
-    lng: 10.6704,
-    description: "Local church at Vindingstad."
-}
-];
-
-const map = L.map('map').setView([60.795, 10.69], 12);
-
-L.tileLayer(
-    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {
-        attribution: '&copy; OpenStreetMap'
-    }
-).addTo(map);
-
-churches.forEach((church, index) => {
-
-    const marker = L.marker([
-        church.lat,
-        church.lng
-    ]).addTo(map);
-
-    marker.bindPopup(`
-        <strong>${church.name}</strong>
-    `);
-
-    // Map -> list
-    marker.on('click', () => {
-
-        document
-            .querySelectorAll('details')
-            .forEach(item => item.removeAttribute('open'));
-
-        document
-            .getElementById(`church-${index}`)
-            .setAttribute('open', '');
-    });
-
-    // List -> map
-    document
-        .getElementById(`church-${index}`)
-        .addEventListener('click', () => {
-
-            map.flyTo(
-                [church.lat, church.lng],
-                15
-            );
-
-            marker.openPopup();
-        });
-});
-</script>
+  <ChurchMap />
 </BaseLayout>
-
-<style>
-  #map {
-    height: 200px;
-    width: 400;
-    max-width: 80%;
-}
-    .container {
-    display: flex;
-    height: 600px;
-    gap: 1rem;
-}
-
-#map {
-    flex: 2;
-    border-radius: 12px;
-}
-
-.sidebar {
-    flex: 1;
-    overflow-y: auto;
-}
-
-details {
-    margin-bottom: 10px;
-    border: 1px solid #ddd;
-    padding: 10px;
-    border-radius: 8px;
-}
-
-summary {
-    cursor: pointer;
-    font-weight: bold;
-}
-
-</style>
-

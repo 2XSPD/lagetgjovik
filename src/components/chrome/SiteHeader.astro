@@ -103,17 +103,6 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
   });
   matchMedia('(min-width: 48rem)').addEventListener('change', (event) => event.matches && menu?.close());
 
-  // const header = document.querySelector<HTMLElement>('.site-header');
-
-  // if (header && !CSS.supports('animation-timeline: scroll()')) {
-  //   const updateHeader = () => {
-  //     const scrollRange = 16 * Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
-  //     header.classList.toggle('is-scrolled', window.scrollY >= scrollRange);
-  //   };
-
-  //   updateHeader();
-  //   window.addEventListener('scroll', updateHeader, { passive: true });
-  // }
 </script>
 
 <style>

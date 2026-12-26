@@ -1,0 +1,174 @@
+---
+const churches = [
+  {
+    name: 'Gjøvik kirke',
+    latitude: 60.7953,
+    longitude: 10.6918,
+    description: 'Main church in Gjøvik.',
+  },
+  {
+    name: 'Hunn kirke',
+    latitude: 60.7763,
+    longitude: 10.6417,
+    description: 'Church in Hunn parish.',
+  },
+  {
+    name: 'Vindingstad kirke',
+    latitude: 60.7735,
+    longitude: 10.6704,
+    description: 'Local church at Vindingstad.',
+  },
+] as const;
+---
+
+<section class="shell mt-28 sm:mt-36" aria-labelledby="church-map-title">
+  <div class="mb-8 max-w-2xl">
+    <h2 id="church-map-title" class="mt-4 text-section">
+      Menigheter i Gjøvik
+    </h2>
+    <p class="mt-4 text-body">Se kirkene i Gjøvik som du kan gå i.</p>
+  </div>
+
+  <div class="church-map" data-church-map data-churches={JSON.stringify(churches)}>
+    <div class="map" data-map role="application" aria-label="Kart over kirker i Gjøvik">
+      <p class="map-fallback">Kartet lastes inn …</p>
+    </div>
+
+    <div class="sidebar" aria-label="Kirker i Gjøvik">
+      {churches.map((church, index) => (
+        <details data-church-details={index === 0 ? 'true' : undefined}>
+          <summary>{church.name}</summary>
+          <p>{church.description}</p>
+          <button type="button" data-focus-church={index}>
+            Vis på kartet
+          </button>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import iconUrl from 'leaflet/dist/images/marker-icon.png';
+  import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
+  import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
+
+  type Church = {
+    name: string;
+    latitude: number;
+    longitude: number;
+    description: string;
+  };
+
+  const root = document.querySelector<HTMLElement>('[data-church-map]');
+  const mapElement = root?.querySelector<HTMLElement>('[data-map]');
+
+  if (root && mapElement) {
+    const churches = JSON.parse(root.dataset.churches ?? '[]') as Church[];
+
+    const churchIcon = L.icon({
+      iconUrl: iconUrl.src,
+      iconRetinaUrl: iconRetinaUrl.src,
+      shadowUrl: shadowUrl.src,
+      iconSize: [25, 41],
+      iconAnchor: [12, 41],
+      popupAnchor: [1, -34],
+      shadowSize: [41, 41],
+    });
+
+    const map = L.map(mapElement, {
+      scrollWheelZoom: false,
+    }).setView([60.795, 10.69], 12);
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const details = [...root.querySelectorAll<HTMLDetailsElement>('details')];
+
+    churches.forEach((church, index) => {
+      const marker = L.marker([church.latitude, church.longitude], { icon: churchIcon }).addTo(map);
+      marker.bindPopup(`<strong>${church.name}</strong><br>${church.description}`);
+
+      marker.on('click', () => {
+        details.forEach((item) => {
+          item.open = false;
+        });
+        details[index].open = true;
+      });
+
+      root.querySelector(`[data-focus-church="${index}"]`)?.addEventListener('click', () => {
+        map.flyTo([church.latitude, church.longitude], 15);
+        marker.openPopup();
+      });
+    });
+
+    mapElement.querySelector('.map-fallback')?.remove();
+  }
+</script>
+
+<style>
+  .church-map {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .map {
+    isolation: isolate;
+    min-height: 24rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--sunken);
+  }
+
+  .map-fallback {
+    display: grid;
+    min-height: inherit;
+    place-items: center;
+    color: var(--muted);
+  }
+
+  .sidebar {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  details {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--surface);
+    padding: 1rem 1.25rem;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  details p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  button {
+    margin-top: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .church-map {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+      align-items: start;
+    }
+
+    .sidebar {
+      max-height: 24rem;
+      overflow-y: auto;
+    }
+  }
+</style>

@@ -3,7 +3,7 @@ export const hero = {
   title: 'Studentlaget Gjøvik',
   // highlight: 'actually make sense.',
   text: 'Et kristent fellesskap for studenter i Gjøvik, hvor du kan få nye venner, og lære å kjenne Jesus bedre sammen med andre.',
-  primary: { label: 'See hva som skjer', href: '/#work' },
+  primary: { label: 'Se hva vi gjør', href: '/arrangementer/' },
   secondary: { label: 'Om oss', href: '/om-oss/' },
   // facts: [
   //   { value: '10+', label: 'years in product design' },
@@ -15,9 +15,11 @@ export const hero = {
 export const work = {
   eyebrow: 'Selected work',
   title: 'Case studies',
-  text: 'A few projects where clarity was the whole job: dense workflows, high stakes, and people who needed the product to get out of the way.',
+  text: 'Lagsmøter er vårt primære arrangement, Opplegget er fort forkjellig fra gang til gang, men det er alltid Bibel, bønn og fellesskap. Sammen blir vi bedre kjent med hverandre og Gud.',
   /** How many featured case studies the homepage shows. */
   limit: 4,
+  primary: { label: 'Alle arrangementer', href: '/arrangementer/' },
+  secondary: { label: 'Legg til i egen kalender', href: 'https://calendar.google.com/calendar/u/2/r?cid=8ca329e8b390777dcfe78ea81abf354d0d529cf45d67f4c1b849257c8b19796d@group.calendar.google.com' },
 };
 
 export const services = {

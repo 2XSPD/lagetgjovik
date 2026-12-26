@@ -1,6 +1,6 @@
 export const omOss = {
   title: 'Om Studentlaget Gjøvik',
-  text: "Studentlaget Gjøvik is a cristian student organization thats part of a bigger network, Laget, who works to get cristian students to gather in schools and universities throughout Norway. It's also a part of IFES, International Fellowship of Evangelical Students, which is a global network of student movements.",
+  text: "Studentlaget Gjøvik er en av flere kristne studentforeninger under Laget. Laget, eller NKSS (Norges Kristne Student og Skoleungsomslag), er en landsdekkende organisasjon som har som mål å gjøre Jesus kjent blant studenter og elever. Her i Gjøvik ønsker vi å være et sted hvor studenter kan vokse i tro, fellesskap og tjeneste.",
   sections: [
     {
       title: 'Background',
