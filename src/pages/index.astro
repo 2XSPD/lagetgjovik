@@ -17,8 +17,8 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
 <BaseLayout>
   <Hero />
 
-  <section class="shell" aria-labelledby="instagram-titel">
-    <div class="relative mt-20 sm:mt-24">
+  <section class="shell mt-20 sm:mt-24" aria-labelledby="instagram-titel">
+    <div class="relative">
       <div class="relative grid grid-cols-1 gap-y-6 rounded-[2rem] bg-accent px-6 pb-14 text-night-ink sm:pl-12 sm:pr-6 sm:pb-12 lg:h-96 lg:grid-cols-[1fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-x-8 lg:pl-20 lg:pr-10 lg:py-8">
         <Image
           src={instaImage}
@@ -43,10 +43,10 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
   </section>
 
   <section class="shell mt-24 sm:mt-32" aria-labelledby="arrangementer-title">
-  <div class="flex flex-col gap-16 lg:flex-row lg:items-end">
-      <div class="flex flex-col gap-6 lg:gap-8 lg:min-w-0 lg:flex-1">
+  <div class="flex flex-col gap-12 lg:flex-row lg:items-end">
+      <div class="mb-auto">
     <h2 id="arrangementer-title" class="mt-4 text-section">
-      Bli med på lagsmøte!
+      Bli med på lagsmøte
     </h2>
     <p class="mt-6 max-w-xl text-lead  text-body">{work.text}</p>
       <div class="mt-8 flex flex-wrap gap-3">
@@ -100,7 +100,7 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
     </div>
   </section> -->
 
-  <section class="shell pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24" aria-labelledby="member-title">
+  <section class="shell mt-24 sm:mt-32" aria-labelledby="member-title">
   <div class="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-8 lg:gap-x-10 rounded-[2rem] bg-white p-6 sm:p-12 lg:p-20">
     
   <div class="md:min-w-0 md:flex-1">
@@ -119,10 +119,7 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
     </div>
   </div>
 
-
-
-
-  <div class="flex w-full items-center justify-center self-center lg:min-w-0 lg:flex-1">
+  <div class="flex w-full max-h-[800px] items-center justify-center self-center rounded-2xl bg-canvas lg:min-w-0 lg:flex-1 lg:self-stretch">
       <Image
       src={memberImage}
       alt=""

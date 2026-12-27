@@ -2,21 +2,74 @@
 const churches = [
   {
     name: 'Gjøvik kirke',
+    affiliation: 'Den Norske Kirke',
+    address: 'Storgata 1, 2821 Gjøvik',
     latitude: 60.7953,
     longitude: 10.6918,
-    description: 'Main church in Gjøvik.',
+    description:
+      'Den Norske Kirke i Gjøvik sentrum. holder gudstjenester og flere arrangementer, noen rettet mot studenter.',
+    serviceHours: 'Søndager kl. 11:00',
+    webLink: 'https://www.kirken.no/nb-NO/fellesrad/gjovik/menigheter/gjovikmenighet/',
   },
   {
     name: 'Hunn kirke',
+    affiliation: 'Den Norske Kirke',
+    address: 'Hunnsvegen 1, 2821 Gjøvik',
     latitude: 60.7763,
     longitude: 10.6417,
-    description: 'Church in Hunn parish.',
+    description: 'Den Norske Kirke i Gjøvik i Hunndalen.',
+    serviceHours: 'Søndager kl. 11:00',
+    webLink: 'https://www.kirken.no/nb-NO/fellesrad/gjovik/menigheter/hunnmenighet/',
   },
   {
-    name: 'Vindingstad kirke',
-    latitude: 60.7735,
-    longitude: 10.6704,
-    description: 'Local church at Vindingstad.',
+    name: 'Engehaugen kirke',
+    affiliation: 'Den norske kirke',
+    address: 'Gjennomfaret 2, 2818 Gjøvik',
+    latitude: 60.77376631953049,
+    longitude: 10.669542231725693,
+    description: 'Kirke og menighet på Engehaugen. Her holder også Diakonihuset til.',
+    serviceHours: 'Se gudstjenestekalender',
+    webLink: 'https://www.kirken.no/nb-NO/fellesrad/gjovik/menigheter/engehaugenmenighet/',
+  },
+  {
+    name: 'Livets Senter Gjøvik',
+    affiliation: 'Innlandskirken Livets Senter',
+    address: 'Fridtjof Nansens veg 13, 2816 Gjøvik',
+    latitude: 60.77861280921351,
+    longitude: 10.690500892688455,
+    description: 'Frimenighet tilknyttet Pinsebevegelsen Innlandskirken Livets Senter.',
+    serviceHours: 'Søndager kl. 12:00 i Gjøvik VGS.',
+    webLink: 'https://livets-senter.no/gjovik',
+  },
+  {
+    name: 'Frelsesarmeen Gjøvik og Toten',
+    affiliation: 'Frelsesarmeen',
+    address: 'Bakkegata 14, 2821 Gjøvik',
+    latitude: 60.797092,
+    longitude: 10.682696,
+    description: 'Kristent kirkesamfunn med gudstjenester, sosialt arbeid og aktiviteter for barn, unge og voksne.',
+    serviceHours: 'Søndager kl. 11:00',
+    webLink: 'https://frelsesarmeen.no/lokalavdeling/gjovik-toten',
+  },
+  {
+    name: 'Misjonshuset Gjøvik',
+    affiliation: 'Norsk Luthersk Misjonssamband',
+    address: 'Nyvegen 28, 2827 Hunndalen',
+    latitude: 60.78564006457499,
+    longitude: 10.6466752661663,
+    description: 'Norsk Luthersk Misjonssamband i Gjøvik.',
+    serviceHours: 'Annenhver søndag kl. 18:00',
+    webLink: 'https://gjovik.nlm.no/',
+  },
+  {
+    name: 'Gjøvik Baptistkirke',
+    affiliation: 'Det Norske Baptistsamfunn',
+    address: 'Alf Engelstads veg 13, 2827 Hunndalen',
+    latitude: 60.78472641478432,
+    longitude: 10.642555373475744,
+    description: 'Baptistmenighet i Hunndalen.',
+    serviceHours: 'Se menighetens program',
+    webLink: 'https://baptist.no/kontakt/kirker/menighet/people_organization/140823',
   },
 ] as const;
 ---
@@ -26,91 +79,167 @@ const churches = [
     <h2 id="church-map-title" class="mt-4 text-section">
       Menigheter i Gjøvik
     </h2>
-    <p class="mt-4 text-body">Se kirkene i Gjøvik som du kan gå i.</p>
+    <p class="mt-4 text-body">Se kirkene i Gjøvik som du kan gå i. Bare kontakt oss om du mener at en kirke mangler.</p>
   </div>
 
   <div class="church-map" data-church-map data-churches={JSON.stringify(churches)}>
-    <div class="map" data-map role="application" aria-label="Kart over kirker i Gjøvik">
-      <p class="map-fallback">Kartet lastes inn …</p>
-    </div>
-
     <div class="sidebar" aria-label="Kirker i Gjøvik">
       {churches.map((church, index) => (
         <details data-church-details={index === 0 ? 'true' : undefined}>
           <summary>{church.name}</summary>
           <p>{church.description}</p>
-          <button type="button" data-focus-church={index}>
-            Vis på kartet
+          <h3 class="mt-2 text-s font-base">Møtetider</h3>
+          <p>{church.serviceHours}</p>
+          <button
+            class="btn btn-primary btn-sm"
+            type="button"
+            data-focus-church={index}
+            disabled={church.latitude === null || church.longitude === null}
+          >
+            {church.latitude === null || church.longitude === null ? 'Koordinater mangler' : 'Vis på kartet'}
           </button>
+          <a
+            class="btn btn-secondary btn-sm"
+            href={church.webLink}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Lenke
+          </a>
         </details>
       ))}
+    </div>
+
+    <div class="map" data-map role="application" aria-label="Kart over kirker i Gjøvik">
+      <p class="map-fallback" role="status">
+        <span data-map-status>Kartet lastes inn når du nærmer deg …</span>
+        <a href="https://www.openstreetmap.org/?mlat=60.795&mlon=10.69#map=13/60.795/10.69">Åpne i OpenStreetMap</a>
+      </p>
     </div>
   </div>
 </section>
 
 <script>
-  import L from 'leaflet';
-  import 'leaflet/dist/leaflet.css';
   import iconUrl from 'leaflet/dist/images/marker-icon.png';
   import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
   import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
+  import markerNlmUrl from '@/assets/map-assets/marker-nlm.svg';
+  import markerLsUrl from '@/assets/map-assets/marker-ls.svg';
+  import markerFaUrl from '@/assets/map-assets/marker-fa.svg';
+  import markerDnkUrl from '@/assets/map-assets/marker-dnk.svg';
+  import markerBnUrl from '@/assets/map-assets/marker-bn.svg';
 
   type Church = {
     name: string;
-    latitude: number;
-    longitude: number;
-    description: string;
+    affiliation: string;
+    address: string;
+    latitude: number | null;
+    longitude: number | null;
   };
 
   const root = document.querySelector<HTMLElement>('[data-church-map]');
   const mapElement = root?.querySelector<HTMLElement>('[data-map]');
 
-  if (root && mapElement) {
+  const initializeMap = async () => {
+    if (!root || !mapElement) return;
+
     const churches = JSON.parse(root.dataset.churches ?? '[]') as Church[];
 
-    const churchIcon = L.icon({
-      iconUrl: iconUrl.src,
-      iconRetinaUrl: iconRetinaUrl.src,
-      shadowUrl: shadowUrl.src,
-      iconSize: [25, 41],
-      iconAnchor: [12, 41],
-      popupAnchor: [1, -34],
-      shadowSize: [41, 41],
-    });
+    try {
+      const [leaflet] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+      const L = leaflet.default;
 
-    const map = L.map(mapElement, {
-      scrollWheelZoom: false,
-    }).setView([60.795, 10.69], 12);
+      const churchIcon = L.icon({
+        iconUrl: iconUrl.src,
+        iconRetinaUrl: iconRetinaUrl.src,
+        shadowUrl: shadowUrl.src,
+        iconSize: [25, 41],
+        iconAnchor: [12, 41],
+        popupAnchor: [1, -34],
+        shadowSize: [41, 41],
+      });
 
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-      maxZoom: 19,
-    }).addTo(map);
-
-    const details = [...root.querySelectorAll<HTMLDetailsElement>('details')];
-
-    churches.forEach((church, index) => {
-      const marker = L.marker([church.latitude, church.longitude], { icon: churchIcon }).addTo(map);
-      marker.bindPopup(`<strong>${church.name}</strong><br>${church.description}`);
-
-      marker.on('click', () => {
-        details.forEach((item) => {
-          item.open = false;
+      const createChurchIcon = (url: string) =>
+        L.icon({
+          iconUrl: url,
+          shadowUrl: shadowUrl.src,
+          iconSize: [25, 41],
+          iconAnchor: [12, 41],
+          popupAnchor: [1, -34],
+          shadowSize: [41, 41],
         });
-        details[index].open = true;
+
+      const churchIconsByAffiliation: Record<string, ReturnType<typeof L.icon>> = {
+        'den norske kirke': createChurchIcon(markerDnkUrl.src),
+        'innlandskirken livets senter': createChurchIcon(markerLsUrl.src),
+        frelsesarmeen: createChurchIcon(markerFaUrl.src),
+        'norsk luthersk misjonssamband': createChurchIcon(markerNlmUrl.src),
+        'det norske baptistsamfunn': createChurchIcon(markerBnUrl.src),
+      };
+
+      const map = L.map(mapElement, {
+        scrollWheelZoom: false,
+      }).setView([60.795, 10.69], 12);
+
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19,
+      }).addTo(map);
+
+      const details = [...root.querySelectorAll<HTMLDetailsElement>('details')];
+
+      churches.forEach((church, index) => {
+        const { latitude, longitude } = church;
+        if (latitude === null || longitude === null) return;
+
+        const icon = churchIconsByAffiliation[church.affiliation.toLowerCase()] ?? churchIcon;
+        const marker = L.marker([latitude, longitude], { icon }).addTo(map);
+        marker.bindPopup(`<strong>${church.name}</strong><br>${church.address}`);
+
+        marker.on('click', () => {
+          details.forEach((item) => {
+            item.open = false;
+          });
+          details[index].open = true;
+        });
+
+        root.querySelector(`[data-focus-church="${index}"]`)?.addEventListener('click', () => {
+          map.flyTo([latitude, longitude], 15);
+          marker.openPopup();
+        });
       });
 
-      root.querySelector(`[data-focus-church="${index}"]`)?.addEventListener('click', () => {
-        map.flyTo([church.latitude, church.longitude], 15);
-        marker.openPopup();
-      });
-    });
+      mapElement.querySelector('.map-fallback')?.remove();
+    } catch (error) {
+      const status = mapElement.querySelector<HTMLElement>('[data-map-status]');
+      if (status) status.textContent = 'Kartet kunne ikke lastes inn.';
+      console.error('Failed to load the church map.', error);
+    }
+  };
 
-    mapElement.querySelector('.map-fallback')?.remove();
+  if (root && mapElement) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            void initializeMap();
+          }
+        },
+        { rootMargin: '200px' },
+      );
+      observer.observe(root);
+    } else {
+      void initializeMap();
+    }
   }
 </script>
 
 <style>
+  :global(.leaflet-tile-pane) {
+    filter: sepia(30%) grayscale(10%);
+  }
+
   .church-map {
     display: grid;
     gap: 1rem;
@@ -150,19 +279,17 @@ const churches = [
   }
 
   details p {
-    margin-top: 0.5rem;
+    margin-top: 0.2rem;
     color: var(--muted);
   }
 
   button {
     margin-top: 0.75rem;
-    color: var(--accent);
-    font-weight: 600;
   }
 
   @media (min-width: 48rem) {
     .church-map {
-      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+      grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
       align-items: start;
     }
 
