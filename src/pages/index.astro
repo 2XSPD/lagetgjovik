@@ -9,6 +9,9 @@ import ChurchMap from '@/components/hjem/ChurchMap.astro';
 import { getProjects } from '@/lib/work';
 import instaImage from '@/assets/images/lagetgjovik-insta.webp';
 import memberImage from '@/assets/images/gjovikkrstudentlag.webp';
+import { socialIcon } from '@/lib/socials';
+import { publicLinks, siteConfig } from '@/config/site';
+
 
 const projects = await getProjects();
 const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, work.limit);
@@ -23,7 +26,7 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
         <Image
           src={instaImage}
           alt="Instagram-innlegg fra Studentlaget Gjøvik"
-          class="-mt-12 mb-2 w-full max-w-[34rem] justify-self-end object-contain sm:-mt-16 sm:mb-4 lg:col-start-2 lg:row-start-1 lg:-mt-24 lg:mb-0 lg:w-full "
+          class="rise mt-12 mb-2 w-full max-w-[34rem] justify-self-end object-contain sm:-mt-16 sm:mb-4 lg:col-start-2 lg:row-start-1 lg:-mt-24 lg:mb-0 lg:w-full "
         />
         <div class="closing-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div class="relative lg:col-start-1 lg:row-start-1 lg:self-center">
@@ -33,8 +36,8 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
             <p class="mt-6 max-w-xl text-lead text-white">På instagram legger vi ut alt nytt som skjerm med laget vårt.</p>
           <div class="mt-10 flex flex-wrap items-center gap-3">
             <a class="btn btn-primary" href=https://www.instagram.com/studentlaget_gjovik/ target="_blank" rel="noopener noreferrer">
+              <Icon name="social-instagram" class="size-4 text-surface icon-nudge-horizontal icon-nudge-vertical" />
               Instagram
-              <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
             </a>
           </div>
         </div>
@@ -52,11 +55,10 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
       <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn-primary" href={work.primary.href}>
           {work.primary.label}
-          <Icon name="arrow-right" class="icon-nudge size-4" />
         </a>
         <a class="btn btn-ghost" href={work.secondary.href}>
           {work.secondary.label}
-          <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+
         </a>
       </div>
     </div>

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '@/assets/images/maria.webp';
+import styret from '@/assets/images/styret.webp';
+import omoss from '@/assets/images/omoss-img.jpg';
 import Icon from '@/components/ui/Icon.astro';
 import { omOss } from '@/config/om-oss';
 import { siteConfig } from '@/config/site';
@@ -13,67 +14,102 @@ import { profileSchema } from '@/lib/schema';
   description={`Om ${siteConfig.title}.`}
   type="profile"
   structuredData={profileSchema('/om-oss/')}
->
-  <header class="shell grid gap-12 pt-16 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-16">
-    <div>
-      <h1 class="rise mt-6 max-w-[18ch] text-headline" style="--rise-step: 1">
-        {omOss.title}
-      </h1>
-      <p class="rise mt-6 max-w-2xl text-lead text-body" style="--rise-step: 2">
-        {omOss.text}
-      </p>
-      <div class="rise mt-8 flex flex-wrap gap-3" style="--rise-step: 3">
-        <a class="btn btn-primary" href="/resume/">
-          View resume
-          <Icon name="arrow-right" class="icon-nudge size-4" />
+
+  >
+  <section class="shell pt-14  sm:pt-20 lg:pt-24" aria-labelledby="hero-title">
+  <div class="flex flex-col gap-16 lg:gap-24 lg:flex-row-reverse lg:items-center">
+    <div class="rise" style="--rise-step: 3">
+    <Image
+      src={omoss}
+      alt=""
+      layout="full-width"
+      loading="eager"
+      class="rounded-2xl object-cover object-center shadow-lg shadow-[0_1px_2px_rgb(18_18_17/0.04)] object-contain max-h-[300px] lg:max-h-[400px]"
+    />
+  </div>
+  <div class="flex flex-col gap-6 lg:gap-8">
+    <h1 id="hero-title" class="rise text-headline">
+      {omOss.title}
+    </h1>
+
+    <div class="rise">
+      <p class="max-w-xl text-lead text-body">{omOss.text}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="https://nkss.no/om-laget/" target="_blank" rel="noopener noreferrer">
+          Les mer om Laget
+          <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
         </a>
-        <a class="btn btn-ghost" href={`mailto:${siteConfig.org.email}`}>
-          Email oss
+        <a class="btn btn-ghost" href="#styret">
+          Se styret
+          <Icon name="arrow-right" class="icon-nudge-right size-4" />
         </a>
       </div>
     </div>
-    <div class="rise relative" style="--rise-step: 2">
-      <Image
-        src={portrait}
-        alt=""
-        widths={[320, 480, 640]}
-        sizes="(min-width: 64rem) 22rem, 90vw"
-        loading="eager"
-        fetchpriority="high"
-        class="aspect-4/5 w-full rounded-card object-cover object-top"
-      />
-      <p class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-surface/90 px-3.5 py-1.5 text-sm font-medium backdrop-blur">
-        <Icon name="map-pin" class="size-3.5" />
-        {siteConfig.org.location}
-      </p>
-    </div>
-  </header>
+  </div>
 
-  <section class="shell mt-24 sm:mt-32" aria-labelledby="arrangementer-title">
-  <div class="flex flex-col gap-16 lg:flex-row lg:items-end">
+</div>
+  
+</section>
+
+
+  <section id="styret" class="shell pt-14 pb-7 sm:pt-20 sm:pb-10 lg:pt-24" aria-labelledby="styret-title">
+  <div class="flex flex-col gap-16 lg:flex-row lg:items-start">
       <div class="flex flex-col gap-6 lg:gap-8 lg:min-w-0 lg:flex-1">
-    <h2 id="arrangementer-title" class="mt-4 text-section">
+    <h2 id="styret-title" class="mt-4 text-section">
       Styret
     </h2>
-    <p class="mt-6 max-w-xl text-lead  text-body">Styret er de som planlegger arrangementer og drifter Laget.</p>
-    <p class="mt-6 max-w-xl text-lead  text-body">Om du ønsker å bli med og hjelpe med noe du kan eller bare generelt kan du snakke med en av oss i styret, ta kontakt gjennom sosiale medier ellere-post. Det er også mulig å stille til styret på Årsmøte som holdes hver vår.</p>
+    <p class="mt-6 max-w-xl text-lead  text-body">Styret er de som planlegger arrangementer og drifter Laget. Om du ønsker å bli med og hjelpe med noe du kan eller bare generelt kan du snakke med en av oss i styret, ta kontakt gjennom sosiale medier eller e-post. Det er også mulig å stille til styret på Årsmøte som holdes hvert vårsemester.</p>
       <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        class:list={['btn', siteConfig.name ? 'btn-ghost' : 'btn-primary']}
+        href={`mailto:${siteConfig.org.email}`}
+      > {siteConfig.org.email}
+        <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+      </a>
       </div>
     </div>
 
-    <div class="rise w-full lg:min-w-0 lg:flex-1" style="--rise-step: 3">
-      <iframe
-        src="https://calendar.google.com/calendar/embed?src=8ca329e8b390777dcfe78ea81abf354d0d529cf45d67f4c1b849257c8b19796d%40group.calendar.google.com&ctz=Europe%2FOslo&mode=AGENDA&showTitle=0&showNav=0&showDate=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0"
-        title="Upcoming Studentlaget Gjøvik events"
-        class="block h-[20rem] w-full border-0"
-        loading="lazy"
-      ></iframe>
+    <div class="w-full lg:min-w-0 lg:flex-1" style="--rise-step: 3">
+      <Image
+      src={styret}
+      alt=""
+      layout="full-width"
+      loading="eager"
+      class="rise m-auto rotate-2 rounded-2xl shadow-lg shadow-[0_1px_2px_rgb(18_18_17/0.04)] max-w-[500px]"
+    />
     </div>
 
   </div>  
+
+  <div class="mt-12">
+    <h3 class="text-title">{omOss.boardmembers.title}</h3>
+
+    <div 
+      role="region"
+      aria-labelledby="boardmembers-title"
+      tabindex="0"
+      class="mt-6 overflow-x-auto snap-x snap-mandatory focus-visible:outline-2 focus-visible:outline-offset-4 overflow-visible snap-none scrollbar">
+    <ul class="mt-6 flex w-max items-start gap-6 lg:w-full lg:flex-wrap">
+      {omOss.boardmembers.items.map((member) => (
+        <li class="rounded-card border border-line bg-surface p-6 shrink-0, snap-start">
+          {member.image && (
+            <Image
+              src={member.image}
+              alt={`Illustrasjon av ${member.name}`}
+              loading="lazy"
+              class="mb-5 aspect-[4/5] w-56 rounded-[calc(24px-1rem)] object-cover"
+            />
+          )}
+          <h4 class="text-lead">{member.role}</h4>
+          <p class="mt-2 text-muted font-semibold">{member.name}</p>
+        </li>
+      ))}
+    </ul>
+    </div>
+  </div>
 </section>
 
-  <section class="shell mt-16 sm:mt-24" aria-labelledby="principles-title">
+  <!-- <section class="shell mt-16 sm:mt-24" aria-labelledby="principles-title">
     <h2 id="principles-title" class="reveal text-section">
       {omOss.principles.title}
     </h2>
@@ -88,5 +124,26 @@ import { profileSchema } from '@/lib/schema';
         </li>
       ))}
     </ol>
-  </section>
+  </section> -->
+
+  <section class="shell mt-24 sm:mt-32" aria-labelledby="kontakt-titel">
+  <div class="rounded-[2rem] bg-white p-6 sm:p-12 lg:p-20">
+    
+
+    <h2 id="contact-title" class="mt-4 text-section">
+      Kontakt oss
+    </h2>
+    <div class="">
+      <p class="mt-6 max-w-xl text-lead text-body">Gjerne kontakt oss hvis du har spørsmål eller har noe du ønsker å si oss. Du kan kontakte oss på e-post, gjennom sosiale medier eller se om du får tak i en av oss direkte på campus, hva enn du er mest komfortabel med.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={`mailto:${siteConfig.org.email}`}mailto: target="_blank" rel="noopener noreferrer">
+          {`${siteConfig.org.email}`}
+          <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
+        </a>
+      </div>
+    </div>
+</div>
+</section>
+
+
 </BaseLayout>

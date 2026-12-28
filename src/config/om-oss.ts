@@ -1,6 +1,8 @@
+import styretMemberImage from '@/assets/images/styret-member.png';
+
 export const omOss = {
-  title: 'Om Studentlaget Gjøvik',
-  text: "Studentlaget Gjøvik er en av flere kristne studentforeninger under Laget. Laget, eller NKSS (Norges Kristne Student og Skoleungsomslag), er en landsdekkende organisasjon som har som mål å gjøre Jesus kjent blant studenter og elever. Her i Gjøvik ønsker vi å være et sted hvor studenter kan vokse i tro, fellesskap og tjeneste.",
+  title: 'Om Laget vårt',
+  text: "Studentlaget Gjøvik er en av flere kristne studentlag under Laget. Studentlaget startet først i 1970 og har hatt flere perioder hvor det forsvant og ble startet på nytt igjen til i dag. Laget, eller NKSS (Norges Kristne Student og Skoleungsomslag), er en landsdekkende organisasjon som har som mål å gjøre Jesus kjent blant studenter og elever. Her i Gjøvik ønsker vi å følge Laget sin visjon og være et sted hvor studenter kan vokse i tro, fellesskap og tjeneste.",
   sections: [
     {
       title: 'Background',
@@ -33,4 +35,16 @@ export const omOss = {
       { title: 'Systems, then surfaces', text: 'Good components make good screens inevitable.' },
     ],
   },
+
+
+
+  boardmembers: {
+    title: 'Styremedlemmer',
+    items: [
+      { name: 'Trond Smith-Øvland', role: 'Leder', image: styretMemberImage },
+      { name: 'Adelle Ness', role: 'Nestleder', image: styretMemberImage },
+      { name: 'Mikael Moe', role: 'Økonomiansvarlig', image: styretMemberImage },
+    ],
+  }
 };
+

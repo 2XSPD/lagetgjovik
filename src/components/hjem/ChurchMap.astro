@@ -1,4 +1,6 @@
 ---
+import Icon from '@/components/ui/Icon.astro';
+
 const churches = [
   {
     name: 'Gjøvik kirke',
@@ -83,13 +85,14 @@ const churches = [
   </div>
 
   <div class="church-map" data-church-map data-churches={JSON.stringify(churches)}>
-    <div class="sidebar" aria-label="Kirker i Gjøvik">
+    <div class="sidebar scrollbar" aria-label="Kirker i Gjøvik">
       {churches.map((church, index) => (
         <details data-church-details={index === 0 ? 'true' : undefined}>
           <summary>{church.name}</summary>
           <p>{church.description}</p>
           <h3 class="mt-2 text-s font-base">Møtetider</h3>
           <p>{church.serviceHours}</p>
+          <div class="mt-2 flex flex-wrap gap-3">
           <button
             class="btn btn-primary btn-sm"
             type="button"
@@ -99,13 +102,15 @@ const churches = [
             {church.latitude === null || church.longitude === null ? 'Koordinater mangler' : 'Vis på kartet'}
           </button>
           <a
-            class="btn btn-secondary btn-sm"
+            class="btn btn-ghost btn-sm"
             href={church.webLink}
             target="_blank"
             rel="noopener noreferrer"
           >
             Lenke
+            <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
           </a>
+          </div>
         </details>
       ))}
     </div>
@@ -283,13 +288,10 @@ const churches = [
     color: var(--muted);
   }
 
-  button {
-    margin-top: 0.75rem;
-  }
 
   @media (min-width: 48rem) {
     .church-map {
-      grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr);
+      grid-template-columns: minmax(28rem, 1fr) minmax(0, 2fr);
       align-items: start;
     }
 

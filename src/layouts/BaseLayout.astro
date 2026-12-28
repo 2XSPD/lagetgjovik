@@ -42,7 +42,7 @@ const card =
 const socialImage = card?.src ?? (typeof image === 'string' ? image : siteConfig.socialImage);
 const absoluteImage = new URL(socialImage, siteConfig.siteUrl).toString();
 const canonical = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
-const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.name}`;
+const pageTitle = title === siteConfig.title ? title : `${title} | ${siteConfig.title}`;
 const schema = structuredData ?? websiteSchema();
 ---
 

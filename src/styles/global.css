@@ -129,13 +129,13 @@
   --text-section: clamp(1.9rem, 1.35rem + 2vw, 3rem);
   --text-section--line-height: 1.06;
   --text-section--letter-spacing: -0.035em;
-  --text-title: clamp(1.3rem, 1.15rem + 0.55vw, 1.65rem);
+  --text-title: clamp(1.5rem, 1.3rem + 0.70vw, 2rem);
   --text-title--line-height: 1.2;
   --text-title--letter-spacing: -0.025em;
   --text-lead: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
   --text-lead--line-height: 1.55;
 
-  --radius-card: 1rem;
+  --radius-card: 1.5rem;
   --radius-panel: 1rem;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -340,6 +340,10 @@
     transform: translate(2px, -2px);
   }
 
+    .btn:hover .icon-nudge-vertical {
+    transform: translateY(-3px);
+  }
+
   .link {
     color: var(--ink);
     text-decoration: underline;
@@ -376,7 +380,17 @@
     outline: 1px solid rgb(18 18 17 / 0.08);
     outline-offset: -1px;
   }
+
+  .scrollbar {
+    scrollbar-width: thin;
+    /* scrollbar-color: var(--muted) transparent ; */
+  
+    scrollbar-color: #a1a2a4 transparent ;
+    padding: 1rem;
+  }
 }
+
+
 
 /* Case studies and legal pages. */
 @layer components {
