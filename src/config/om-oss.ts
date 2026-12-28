@@ -1,4 +1,7 @@
 import styretMemberImage from '@/assets/images/styret-member.png';
+import trondPhoto from '@/assets/images/boardmembers/trond.webp';
+import adelePhoto from '@/assets/images/boardmembers/adele.webp';
+import mikaelPhoto from '@/assets/images/boardmembers/mikael.webp';
 
 export const omOss = {
   title: 'Om Laget vårt',
@@ -41,9 +44,9 @@ export const omOss = {
   boardmembers: {
     title: 'Styremedlemmer',
     items: [
-      { name: 'Trond Smith-Øvland', role: 'Leder', image: styretMemberImage },
-      { name: 'Adelle Ness', role: 'Nestleder', image: styretMemberImage },
-      { name: 'Mikael Moe', role: 'Økonomiansvarlig', image: styretMemberImage },
+      { name: 'Trond Smith-Øvland', role: 'Leder', image: trondPhoto },
+      { name: 'Adele Ness', role: 'Nestleder', image: adelePhoto },
+      { name: 'Mikael Moe', role: 'Økonomiansvarlig', image: mikaelPhoto },
     ],
   }
 };

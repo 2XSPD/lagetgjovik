@@ -50,7 +50,7 @@ const churches = [
     latitude: 60.797092,
     longitude: 10.682696,
     description: 'Kristent kirkesamfunn med gudstjenester, sosialt arbeid og aktiviteter for barn, unge og voksne.',
-    serviceHours: 'Søndager kl. 11:00',
+    serviceHours: 'Søndager kl. 17:00. Siste søndag i måneden kl. 11:00.',
     webLink: 'https://frelsesarmeen.no/lokalavdeling/gjovik-toten',
   },
   {
@@ -87,7 +87,7 @@ const churches = [
   <div class="church-map" data-church-map data-churches={JSON.stringify(churches)}>
     <div class="sidebar scrollbar" aria-label="Kirker i Gjøvik">
       {churches.map((church, index) => (
-        <details data-church-details={index === 0 ? 'true' : undefined}>
+        <details name="church" data-church-details={index === 0 ? 'true' : undefined}>
           <summary>{church.name}</summary>
           <p>{church.description}</p>
           <h3 class="mt-2 text-s font-base">Møtetider</h3>
@@ -255,7 +255,8 @@ const churches = [
     min-height: 24rem;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-panel);
+    border-bottom-right-radius: 0;
     background: var(--sunken);
   }
 

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '@/assets/images/maria.webp';
+import fellowship from '@/assets/images/fellowship.jpg';
 import Icon from '@/components/ui/Icon.astro';
 import { about } from '@/config/about';
 import { siteConfig } from '@/config/site';
@@ -9,26 +9,31 @@ import { profileSchema } from '@/lib/schema';
 ---
 
 <BaseLayout
+  lang="en"
   title="About us"
   description={`About ${siteConfig.title}.`}
   type="profile"
   structuredData={profileSchema('/english/')}
 >
-  <section class="shell grid gap-12 pt-16 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-16">
-    <div>
-      <!-- <hgroup> -->
-        <h1 class="rise mt-6 max-w-[18ch] text-headline" style="--rise-step: 1">
-        {about.title}
-      </h1>
-      <!-- <h2 class="rise mt-6 max-w-[18ch] text-section" style="--rise-step: 1">
-        {about.subtitle}
-      </h2>
-      </hgroup> -->
-      
-      <p class="rise mt-6 max-w-2xl text-lead text-body" style="--rise-step: 2">
-        {about.text}
-      </p>
-      <div class="rise mt-8 flex flex-wrap gap-3" style="--rise-step: 3">
+  <section class="shell pt-14  sm:pt-20 lg:pt-24" aria-labelledby="hero-title">
+  <div class="flex flex-col gap-16 lg:gap-24 lg:flex-row-reverse lg:items-center">
+    <div class="rise" style="--rise-step: 3">
+    <Image
+      src={fellowship}
+      alt=""
+      layout="full-width"
+      loading="eager"
+      class="rounded-2xl object-cover object-top shadow-lg shadow-[0_1px_2px_rgb(18_18_17/0.04)] object-contain max-h-[300px] lg:max-h-[400px]"
+    />
+  </div>
+  <div class="flex flex-col gap-6 lg:gap-8">
+    <h1 id="hero-title" class="rise text-headline">
+      {about.title}
+    </h1>
+
+    <div class="rise">
+      <p class="max-w-xl text-lead text-body">{about.text}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
         <a class="btn btn-accent" href="https://nkss.no/english/" target="_blank" rel="noopener noreferrer">
           Learn more about Laget
           <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
@@ -39,6 +44,10 @@ import { profileSchema } from '@/lib/schema';
         </a>
       </div>
     </div>
-  </section>
+  </div>
+
+</div>
+  
+</section>
 
 </BaseLayout>

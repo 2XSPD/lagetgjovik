@@ -8,6 +8,7 @@ import { websiteSchema } from '@/lib/schema';
 import '@/styles/global.css';
 
 interface Props {
+  lang?: string;
   title?: string;
   description?: string;
   /** An imported image is cropped to a 1200x630 share card at build time. */
@@ -23,6 +24,7 @@ interface Props {
 }
 
 const {
+  lang = siteConfig.language,
   title = siteConfig.title,
   description = siteConfig.description,
   image,
@@ -47,7 +49,7 @@ const schema = structuredData ?? websiteSchema();
 ---
 
 <!doctype html>
-<html lang={siteConfig.language}>
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
