@@ -31,7 +31,7 @@ const current = (href: string) => (path === href ? 'page' : path.startsWith(href
     </nav>
 
     <div class="ml-auto flex items-center gap-1.5 md:ml-2">
-      <a class="btn btn-primary btn-sm ml-1 hidden sm:inline-flex" href={siteConfig.action.href}>
+      <a class="btn btn-primary btn-sm ml-1 hidden sm:inline-flex" href={siteConfig.action.href} target="_blank" rel="noopener noreferrer">
         {siteConfig.action.label}
       </a>
       <button
