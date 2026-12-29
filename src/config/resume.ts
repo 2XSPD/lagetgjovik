@@ -2,7 +2,7 @@ export const resume = {
   eyebrow: 'Resume',
   title: '10+ years shaping digital products through UX, UI, and',
   highlight: 'systems thinking.',
-  text: 'My work centres on product clarity: bringing structure to messy workflows, overloaded interfaces, and growing systems that need to scale without becoming harder to use.',
+  text: 'Se arrangementene vi holder i Studentlaget Gjøvik.',
   snapshot: [
     { label: 'Location', value: 'Lisbon, Portugal' },
     { label: 'Focus', value: 'UX and product design' },
