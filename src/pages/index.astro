@@ -13,8 +13,6 @@ import { socialIcon } from '@/lib/socials';
 import { publicLinks, siteConfig } from '@/config/site';
 
 
-const projects = await getProjects();
-const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.data.featured)).slice(0, work.limit);
 ---
 
 <BaseLayout>
@@ -48,9 +46,9 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
 
   <section class="shell mt-24 sm:mt-32" aria-labelledby="arrangementer-title">
   <div class="flex flex-col gap-12 lg:flex-row lg:items-end">
-      <div class="mb-auto">
+  <div class="mb-auto">
     <h2 id="arrangementer-title" class="mt-4 text-section">
-      Bli med på lagsmøte
+      Bli med på Lagsmøte
     </h2>
     <p class="mt-6 max-w-xl text-lead  text-body">{work.text}</p>
       <div class="mt-8 flex flex-wrap gap-3">
@@ -59,16 +57,15 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
         </a>
         <a class="btn btn-ghost" href={work.secondary.href}>
           {work.secondary.label}
-
         </a>
       </div>
     </div>
 
-    <div class="rise w-full lg:min-w-0 lg:flex-1" style="--rise-step: 3">
+    <div class="w-full lg:min-w-0 lg:flex-1">
       <iframe
         src="https://calendar.google.com/calendar/embed?src=8ca329e8b390777dcfe78ea81abf354d0d529cf45d67f4c1b849257c8b19796d%40group.calendar.google.com&ctz=Europe%2FOslo&mode=AGENDA&showTitle=0&showNav=0&showDate=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0"
         title="Upcoming Studentlaget Gjøvik events"
-        class="block h-[20rem] w-full border-0"
+        class="block h-[20rem] w-full border-0 rounded-[18px]"
         loading="lazy"
       ></iframe>
     </div>
@@ -76,39 +73,12 @@ const selected = projects.toSorted((a, b) => Number(b.data.featured) - Number(a.
   </div>  
 </section>
 
-
-<!-- <section class="shell" aria-labelledby="member-titel">
-    <div class="mt-20 sm:mt-24">
-      <div class="grid grid-cols-1 gap-y-6 rounded-[2rem] bg-accent pl-6 pr-0 pb-14 text-night-ink sm:pl-12 sm:pr-6 sm:pb-12 lg:h-96 lg:grid-cols-[1fr_2fr] lg:grid-rows-[minmax(0,1fr)] lg:gap-x-8 lg:pl-20 lg:pr-10 lg:py-8">
-        <div class="closing-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div class="lg:col-start-1 lg:row-start-1 lg:self-center">
-            <h2 id="member-titel" class="mt-4 text-section">
-              Bli medlem
-            </h2>
-            <p class="mt-6 max-w-xl text-lead text-white">Du kan bli medlem for 100 kr. i året som støtter både oss og hjelper oss med å kunne arrangere mer, i tillegg til at det støtter NKSS og de sitt arbeid med å gjøre jesus kjent på alle skoler og studiesteder.</p>
-            <p class="mt-6 max-w-xl text-lead text-white">Husk å velge Gjøvik Kr. Studentlag for at du skal bli medlem i vårt lag.</p>
-          <div class="mt-10 flex flex-wrap items-center gap-3">
-            <a class="btn btn-primary" href=https://laget.nkss.no/ target="_blank" rel="noopener noreferrer">
-              Instagram
-              <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
-            </a>
-          </div>
-        </div>
-      </div>
-      <Image
-          src={memberImage}
-          alt="Instagram-innlegg fra Studentlaget Gjøvik"
-          class="-mt-12 mb-2 w-full max-w-[34rem]"
-        />
-    </div>
-  </section> -->
-
   <section class="shell mt-24 sm:mt-32" aria-labelledby="member-title">
   <div class="flex flex-col gap-12 lg:flex-row lg:items-center lg:gap-8 lg:gap-x-10 rounded-[2rem] bg-white p-6 sm:p-12 lg:p-20">
     
   <div class="md:min-w-0 md:flex-1">
     <h2 id="member-title" class="mt-4 text-section">
-      Bli medlem i laget
+      Bli medlem i Laget
     </h2>
     <div class="">
       <p class="mt-6 max-w-xl text-lead text-body">Du kan bli medlem for 100 kr. i året som støtter både oss og hjelper oss med å kunne arrangere mer, i tillegg til at det støtter NKSS og de sitt arbeid med å gjøre jesus kjent på alle skoler og studiesteder.</p>

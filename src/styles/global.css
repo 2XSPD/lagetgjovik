@@ -382,12 +382,13 @@
   }
 
   .scrollbar {
-    scrollbar-width: thin;
+    scrollbar-width: medium;
     /* scrollbar-color: var(--muted) transparent ; */
   
     scrollbar-color: #a1a2a4 transparent ;
-    padding: 1rem;
+    
   }
+  
 }
 
 

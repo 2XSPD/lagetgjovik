@@ -58,4 +58,38 @@ export const resume = {
     { name: 'Webflow', logo: webflow, dark: false },
     { name: 'Shopify', logo: shopify, dark: false },
   ],
+
+
+  arrangementer: [
+    {
+      title: 'Lagsmøter',
+      text: 'Møter hvor vi samles og leser i bibelen, ber og diskuterer, fast annenhver uke.',
+    },
+    {
+      title: 'Godhetsuka',
+      text: 'Et konsept av Laget hvor vi gjør gode ting for medstudenter på slutten av året.',
+    },
+    {
+      title: 'Filmkveld',
+      text: 'Sier vel seg selv? (kristen film og gratis snacks)',
+    },
+    {
+      title: 'Skepsisuka',
+      text: 'Et konsept av Laget hvor vi inviterer folk til å vise at det er grunner til å tro.',
+    },
+    {
+      title: 'Juleavslutning',
+      text: 'En god slutt på høstsemesteret med god julestemning og fokus på jesu fødsel.',
+    },
+    {
+      title: '17. mai feiring',
+      text: 'Felles 17. mai feiring med grilling og spill for de som vil bli med.',
+    },
+    {
+      title: 'Sommeravslutning',
+      text: 'En liten feiring for å være ferdig med eksamener, og en forvel til de som slutter.',
+    },
+    
+  ],
+
 };

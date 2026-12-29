@@ -10,108 +10,48 @@ import { profileSchema } from '@/lib/schema';
 
 <BaseLayout
   title="Arrangementer"
-  description={`Resume of ${siteConfig.name}: experience, capabilities, education, and tools across ten years of product design.`}
+  description="Arrangementer i Studentlaget Gjøvik."
   type="profile"
   structuredData={profileSchema('/arrangementer/')}
 >
-  <PageHero eyebrow={resume.eyebrow} title={resume.title} highlight={resume.highlight} text={resume.text}>
+  <PageHero title=Arrangementer text={resume.text}>
     <div class="rise mt-8 flex flex-wrap gap-3" style="--rise-step: 3">
 
-      <a
-        class:list={['btn', siteConfig.name ? 'btn-ghost' : 'btn-primary']}
-        href={`mailto:${siteConfig.org.email}`}
-      >
-        {siteConfig.org.email}
-        <Icon name="arrow-up-right" class="icon-nudge-diagonal size-4" />
-      </a>
     </div>
   </PageHero>
 
-  <div class="shell mt-20 sm:mt-28">
-    <section class="resume-row reveal" aria-labelledby="snapshot-title">
-      <h2 id="snapshot-title" class="eyebrow self-start">
-        Snapshot
-      </h2>
-      <dl class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-        {resume.snapshot.map((item) => (
-          <div>
-            <dt class="text-sm text-muted">{item.label}</dt>
-            <dd class="mt-1 text-lg font-medium">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+  <section class="shell mt-16 sm:mt-20 rise" aria-labelledby="kalender-titel" style="--rise-step: 4">
+    <h2 id="kalender-titel" class="mt-4 text-section">
+      Kalender
+    </h2>
+    <div class="w-full mt-8">
+      <iframe
+        src="https://calendar.google.com/calendar/embed?src=8ca329e8b390777dcfe78ea81abf354d0d529cf45d67f4c1b849257c8b19796d%40group.calendar.google.com&ctz=Europe%2FOslo&mode=WEEK&showTitle=0&showPrint=0&showCalendars=0&showTz=0"
+        title="Upcoming Studentlaget Gjøvik events"
+        class="block w-full border-0 rounded-[24px]"
+        height="600"
+        loading="lazy"
+      ></iframe>
+    </div>
 
-    <section class="resume-row reveal" aria-labelledby="experience-title">
-      <h2 id="experience-title" class="eyebrow self-start">
-        Experience
-      </h2>
-      <ol class="grid gap-10">
-        {resume.experience.map((job) => (
-          <li class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-8">
-            <h3 class="text-title">
-              {job.role}
-              <span class="text-muted">, {job.company}</span>
-            </h3>
-            <p class="text-sm text-muted sm:row-start-1 sm:col-start-2 sm:pt-1.5">{job.period}</p>
-            <p class="max-w-2xl text-body">{job.text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
 
-    <section class="resume-row reveal" aria-labelledby="capabilities-title">
-      <h2 id="capabilities-title" class="eyebrow self-start">
-        Capabilities
-      </h2>
-      <ul class="grid gap-8 sm:grid-cols-3">
-        {resume.capabilities.map((item) => (
-          <li>
-            <h3 class="font-semibold">{item.title}</h3>
-            <p class="mt-2 text-muted">{item.text}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+  </section>
 
-    <section class="resume-row reveal" aria-labelledby="education-title">
-      <h2 id="education-title" class="eyebrow self-start">
-        Education
-      </h2>
-      <ul class="grid gap-6">
-        {resume.education.map((item) => (
-          <li class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
-            <span>
-              <span class="font-semibold">{item.title}</span>
-              <span class="text-muted">, {item.place}</span>
-            </span>
-            <span class="text-sm text-muted">{item.period}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
 
-    <section class="resume-row reveal" aria-labelledby="tools-title">
-      <h2 id="tools-title" class="eyebrow self-start">
-        Tools
-      </h2>
-      <ul class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {resume.tools.map((tool) => (
-          <li class="flex items-center gap-3 rounded-panel border border-line bg-surface p-3.5">
-            <span
-              class:list={[
-                'grid size-11 place-items-center rounded-xl border',
-                tool.dark ? 'border-[#121211] bg-[#121211]' : 'border-line bg-sunken',
-              ]}
-            >
-              <Image src={tool.logo} alt="" class="size-6 object-contain" />
-            </span>
-            <span class="font-medium">{tool.name}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </div>
+  <section class="shell mt-16 sm:mt-24" aria-labelledby="principles-title">
+    <h2 id="principles-title" class="reveal text-section">
+      Hva vi har arrangert tidligere
+    </h2>
+    <ol class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {resume.arrangementer.map((item) => (
+        <li class="reveal rounded-card border border-line bg-surface p-7">
+          <h3 class="mt-8 text-title">{item.title}</h3>
+          <p class="mt-3 text-muted">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
 </BaseLayout>
 
 <style>
