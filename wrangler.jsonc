@@ -1,6 +1,6 @@
 {
-  "name": "maria",
-  "compatibility_date": "2026-10-08",
+  "name": "lagetgjovik",
+  "compatibility_date": "2026-29-12",
   "build": {
     "command": "npm run build",
   },
